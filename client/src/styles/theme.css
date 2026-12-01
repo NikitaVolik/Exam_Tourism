@@ -1,8 +1,28 @@
 /* Нейтральные дополнения. Цвета и шрифт заданы в framework.css. */
+:root {
+  --color-bg: #FFFFFF;
+  --color-surface: #F1F7F2;
+  --color-text: #202B36;
+  --color-primary: #235C45;
+  --color-primary-hover: #17412F;
+  --color-secondary: #142D24;
+  --font-main: Arial, sans-serif;
+  --font-heading: var(--font-main);
+  --font-accent: var(--font-main);
+  --fs-h1: 36px;
+  --fs-h2: 24px;
+  --fs-h3: 18px;
+  --fs-body: 16px;
+  --fs-small: 12px;
+  --radius-md: 12px;
+}
+
+h1, h2, h3 { color: var(--color-secondary); }
 .page { padding-top: 24px; padding-bottom: 24px; }
 .site-header { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
 a { text-decoration: underline; text-underline-offset: 3px; }
-small { font-size: var(--fs-small); }
+a.btn { text-decoration: none; }
+small { font-size: var(--fs-small); color: #475569; }
 .field-error { color: #B42345; }
 .btn { transition: background-color .2s, transform .2s; }
 .btn:active { transform: scale(.98); }
