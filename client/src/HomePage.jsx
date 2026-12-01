@@ -25,7 +25,7 @@ export default function HomePage({ user }) {
             <article className="card stack" key={name}>
               <img className="card-image" src={"/images/" + image} alt="" />
               <h3>{name}</h3>
-              <a href={user ? "/new" : "/login"}>Записаться</a>
+              <a href={user ? "/new" : "/login?next=/new"}>Записаться</a>
             </article>
           ))}
         </div>

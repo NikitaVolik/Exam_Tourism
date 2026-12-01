@@ -59,7 +59,7 @@ export default function AuthPage({ register = false }) {
         setMessage(data.message)
       } else {
         sessionStorage.setItem('exam-token', data.token)
-        window.location.assign(data.user.role === 'admin' ? '/admin' : '/account')
+        window.location.assign(booking ? '/new' : data.user.role === 'admin' ? '/admin' : '/account')
       }
     } catch (err) {
       setError(err.message)
@@ -67,6 +67,16 @@ export default function AuthPage({ register = false }) {
     } finally {
       setSaving(false)
     }
+  }
+
+  if (register && message) {
+    return (
+      <section className="card stack">
+        <h1>Регистрация завершена</h1>
+        <p role="status">{message}</p>
+        <button type="button" className="btn" onClick={() => window.location.assign(loginHref)}>Войти</button>
+      </section>
+    )
   }
 
   return (
@@ -99,7 +109,6 @@ export default function AuthPage({ register = false }) {
         ))}
         {register && <small>Логин: латиница и цифры, 6–50 символов. Пароль: от 8 символов, не более 72 байт в UTF-8 (для латиницы — 72 символа, для кириллицы — 36).</small>}
         {error && <p className="form-error" role="alert">{error}</p>}
-        {message && <p className="form-message" role="status">{message} <a href={loginHref}>Войти</a></p>}
         <button className="btn" disabled={saving}>
           {saving ? "Подождите..." : register ? "Зарегистрироваться" : "Войти"}
         </button>

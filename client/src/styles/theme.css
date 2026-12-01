@@ -109,6 +109,18 @@ main.container.page { flex: 1; }
 .site-footer:focus-visible, .home-hero:focus-visible {
   outline-color: white;
 }
+.item-card {
+  padding: 0;
+  overflow: hidden;
+}
+.item-card .card-cover {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.item-card .card-body {
+  padding: 16px;
+}
 .slider-image {
   display: block;
   width: 100%;
