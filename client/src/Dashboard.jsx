@@ -49,7 +49,7 @@ export default function Dashboard({ user }) {
             <p>{item.description}</p>
             <p>Количество участников: {item.quantity}</p>
             <p>Дата путешествия: {item.visit_date}</p>
-            <p>Статус: {statusLabel(item.status)}</p>
+            <p>Статус: <span className="status-badge">{statusLabel(item.status)}</span></p>
           </ItemCard>
         ))}
       </div>
