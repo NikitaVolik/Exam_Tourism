@@ -121,6 +121,26 @@ main.container.page { flex: 1; }
 .item-card .card-body {
   padding: 16px;
 }
+.sort-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+}
+.ladder {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.ladder.ascending {
+  transform: rotate(180deg);
+}
 .slider-image {
   display: block;
   width: 100%;
